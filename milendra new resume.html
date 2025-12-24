@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio · Milendra Labana</title>
+  <meta name="description" content="Resume portfolio of Your Name – role, skills, projects, and contact." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --panel: #11131a;
+      --text: #e8e9f0;
+      --muted: #b7bace;
+      --accent: #7c5cff;
+      --accent-2: #4dd4a7;
+      --card: #0f1117;
+      --border: #222533;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    :root.light {
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --text: #12131a;
+      --muted: #444962;
+      --accent: #5b45f2;
+      --accent-2: #0bbf88;
+      --card: #ffffff;
+      --border: #e7e9f2;
+      --shadow: 0 8px 24px rgba(10,10,10,0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    header.site {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px);
+      background: color-mix(in srgb, var(--bg), transparent 25%);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand .logo { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: var(--shadow); display: grid; place-items: center; font-weight: 900; }
+    .nav a { color: var(--text); opacity: .85; }
+    .nav a:hover { opacity: 1; }
+    .nav-links { display: none; gap: 18px; align-items: center; }
+    .nav-actions { display: flex; gap: 10px; }
+    .btn, button.btn { border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: 10px 14px; border-radius: 12px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: white; }
+    .btn.ghost { background: transparent; border: 1px solid var(--border); }
+    .hamburger { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; padding: 48px 0; }
+    .hero-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); }
+    .headline { font-size: clamp(28px, 4vw, 46px); line-height: 1.1; margin: 6px 0 12px; }
+    .subhead { font-size: 16px; color: var(--muted); margin: 0 0 20px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .avatar-card { display: grid; place-items: center; aspect-ratio: 1/1; }
+    .avatar img { width: 250px;   height: 250px;object-fit: cover; } 
+
+    /* Sections */
+    section { padding: 36px 0; }
+    .section-title { font-size: 22px; margin: 0 0 14px; }
+    .grid { display: grid; gap: 16px; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
+
+    /* Skills */
+    .tags { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tag { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); background: color-mix(in srgb, var(--panel), transparent 15%); font-weight: 600; }
+
+    /* Experience Timeline */
+    .timeline { position: relative; padding-left: 24px; }
+    .timeline::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .t-item { position: relative; margin: 0 0 16px; }
+    .t-item::before { content: ""; position: absolute; left: -4px; top: 10px; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bg), transparent 50%); }
+
+    /* Projects */
+    .cards { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .project { grid-column: span 12; }
+    .project .thumb { aspect-ratio: 16/9; border-radius: 12px; border: 1px solid var(--border); background: linear-gradient(135deg, color-mix(in srgb, var(--accent), transparent 70%), color-mix(in srgb, var(--accent-2), transparent 70%)); box-shadow: var(--shadow); }
+
+    /* Education */
+    .edu-list { display: grid; gap: 12px; }
+
+    /* Contact */
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .list { list-style: none; margin: 0; padding: 0; }
+    .list li { padding: 10px 0; border-bottom: 1px dashed var(--border); }
+
+    footer { padding: 36px 0 48px; color: var(--muted); text-align: center; }
+
+    /* Utilities */
+    .muted { color: var(--muted); }
+    .nowrap { white-space: nowrap; }
+    .hidden { display: none; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 800px) {
+      .nav-links { display: flex; }
+      .hamburger { display: none; }
+      .project { grid-column: span 6; }
+    }
+
+    /* Print-friendly (for resume downloads) */
+    @media print {
+      header.site, .btn, .hamburger, .cta, .avatar, .project .thumb { display: none !important; }
+      body { background: white; color: black; }
+      .card, .hero-card { border: none; box-shadow: none; }
+      a { color: black; text-decoration: none; }
+      .container { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="hidden" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">Y</div>
+        <div>
+          <div> Milendra Labana</div>
+          <div class="muted" style="font-size:12px">Student · Chennai, India</div>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn ghost" id="theme-toggle" aria-label="Toggle theme">🌓</button>
+        <button class="hamburger" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+        <a class="btn primary nowrap" href="javascript:window.print()">Download Resume</a>
+      </div>
+    </div>
+    <div id="mobile-menu" class="container hidden" role="dialog" aria-modal="false">
+      <nav class="grid card" style="margin: 8px 0 16px;" aria-label="Mobile">
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#skills" onclick="closeMenu()">Skills</a>
+        <a href="#experience" onclick="closeMenu()">Experience</a>
+        <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#education" onclick="closeMenu()">Education</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <p class="muted" style="margin:0">Hello, I’m</p>
+        <h1 class="headline">Milendra Labana</h1>
+        <p class="subhead">Software Engineer· Front‑End Developer · Problem Solver · Entrepreneur.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See Projects</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="avatar-card">
+       <div class="avatar" aria-label="User avatar">
+    <img src="C:\Users\MILENDRA LABANA\OneDrive\Desktop\liked i .jpg" alt="User avatar">
+    
+</div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <div class="about">
+        <div class="card">
+          <p>I’m a <strong>Engineering student</strong> of SRM IST vdp<strong> chennai</strong> in <strong>3rd year</strong> of learning tech and evolving with new entrepreneurship opportunities.</p>
+        </div>
+        <div class="card">
+          <ul class="list">
+            <li><strong>Email:</strong> <a href="msquare6075@gmail.com">msquare6075@gmail.com</a></li>
+            <li><strong>Phone:</strong> +91 7413971258</li>
+            <li><strong>Location:</strong> Chennai, Tamil Nadu - India</li>
+            <li><strong>Links:</strong> <a href="www.linkedin.com/in/milendralabana">LinkedIn</a> · <a href="https://github.com/Milendraraj">GitHub</a> · <a href="#">Portfolio</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="card">
+    <div class="tags">
+      <span class="tag">Java</span>
+      <span class="tag">SQL</span>
+      <span class="tag">DBMS</span>
+
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+
+      <span class="tag">Scikit-learn</span>
+      <span class="tag">Pandas</span>
+      <span class="tag">NumPy</span>
+      <span class="tag">Microsoft Excel</span>
+      <span class="tag">Microsoft PowerPoint</span>
+
+      <span class="tag">Machine Learning</span>
+      <span class="tag">Data Analysis</span>
+      <span class="tag">Feature Engineering</span>
+    </div>
+  </div>
+</section>
+
+    <!-- Experience -->
+     <section id="experience">
+  <h2 class="section-title">Experience</h2>
+  <div class="card timeline">
+
+    <article class="t-item">
+      <h3 style="margin: 12px;">  Codec Technologies</h3>
+      <p class="muted" style="margin:4px 0 10px">June 2025 – July 2025 · AI Intern</p>
+      <ul>
+        <li>Worked on Artificial Intelligence fundamentals and applications</li>
+        <li>Hands-on experience with Figma and Canva for UI/UX design</li>
+      </ul>
+    </article>
+
+    <article class="t-item">
+      <h3 style="margin: 12px;">  Dilraj Air</h3>
+      <p class="muted" style="margin:4px 0 10px">Marketing & Sales Intern</p>
+      <ul>
+        <li>Assisted in marketing campaigns and customer outreach</li>
+        <li>Supported sales operations and lead engagement strategies</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+    <!-- Projects -->
+    <section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="cards">
+
+    <article class="card project">
+      <h3>IoT Smart Farming Irrigation</h3>
+      <p class="muted">Automated irrigation system using IoT sensors to optimize water usage.</p>
+    </article>
+
+    <article class="card project">
+      <h3>College Events Management System</h3>
+      <p class="muted">Platform to manage college events, registrations, and coordination.</p>
+    </article>
+
+    <article class="card project">
+      <h3>Hospital Management System</h3>
+      <p class="muted">Python-based hospital management application developed as an academic project.</p>
+    </article>
+
+    <article class="card project">
+      <h3>Quiz Management System</h3>
+      <p class="muted">DBMS project using SQL and Python for quiz creation and evaluation.</p>
+    </article>
+
+    <article class="card project">
+      <h3>INVESTR</h3>
+      <p class="muted">Entrepreneurship idea focused on modern investment solutions.</p>
+      <p><a href="https://investr-tawny.vercel.app/" target="_blank">Visit Website</a></p>
+    </article>
+
+  </div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications">
+  <h2 class="section-title">Certifications</h2>
+
+  <div class="card">
+    <ul class="list">
+
+      <li>
+        <strong>AWS Certified Solutions Architect</strong><br>
+        <img src="C:\Users\MILENDRA LABANA\OneDrive\Pictures\Screenshots\Screenshot 2025-12-24 223039.png" alt="AWS Solutions Architect Certificate"
+             style="max-width:100%; border-radius:12px; border:1px solid var(--border);">
+      </li>
+
+      <li>
+        <strong>Goldman Sachs – Risk Management</strong><br>
+        <img src="C:\Users\MILENDRA LABANA\OneDrive\Pictures\Screenshots\Screenshot 2025-12-24 223100.png" alt="Goldman Sachs Risk Management Certificate"
+             style="max-width:100%; border-radius:12px; border:1px solid var(--border);">
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+
+    <!-- Education -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="card edu-list">
+        <div>
+          <strong>B.Tech in Computer Science</strong> – SRM IST, Chennai
+          <div class="muted">2023 – 2027 · CGPA: 9.43/10</div>
+        </div>
+        <div>
+          <strong>Class XII</strong> – NWAC
+          <div class="muted">2021 – 2023 · 84%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact">
+        <div class="card">
+          <p>Want to collaborate or have a role in mind? I’d love to hear from you.</p>
+          <p><a class="btn primary" href="msquare6075@gmail.com">Email Me</a>
+             <a class="btn" href="https://wa.me/917413971258" target="_blank" rel="noreferrer">WhatsApp</a></p>
+        </div>
+        <div class="card">
+          <ul class="list">
+            <li><strong>Location:</strong> Chennai, IN</li>
+            <li><strong>Social:</strong> <a href="www.linkedin.com/in/milendralabana">LinkedIn</a> · <a href="https://github.com/Milendraraj">GitHub</a> · <a href="https://www.instagram.com/who.milendra">instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Milendra Labana — Built with few code & love.</div>
+  </footer>
+
+  <script>
+    // Theme toggle with persistence
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if (saved) root.classList.toggle('light', saved === 'light');
+    else if (window.matchMedia('(prefers-color-scheme: light)').matches) root.classList.add('light');
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isLight = root.classList.toggle('light');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function closeMenu(){ mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded','false'); }
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!open));
+    });
+    window.closeMenu = closeMenu;
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Optional: basic JSON‑LD for richer search results -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Milendr Labana",
+      "jobTitle": "Front-End Developer",
+      "email": "msquare6075@gmail.com",
+      "url": "https://www.instagram.com/who.milendra",
+      "sameAs": ["www.linkedin.com/in/milendralabana", "https://github.com/Milendraraj"]
+    }
+  </script>
+</body>
+</html>
